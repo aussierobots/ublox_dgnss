@@ -39,7 +39,7 @@ The UBLOX ZED-X20P has only just been released. There are some differences betwe
 
 The X20P device presents multiple USB interfaces:
 - **✅ Main Interface (0x01ab)**: Fully supported with F9P/F9R compatibility
-- **❌ UART1 Interface (0x050c)**: Not currently supported  
+- **❌ UART1 Interface (0x050c)**: Not currently supported
 - **❌ UART2 Interface (0x050d)**: Not currently supported
 
 **Use only the main X20P interface (0x01ab) for full functionality.** See [GitHub Issue #48](https://github.com/aussierobots/ublox_dgnss/issues/48) for technical details.
@@ -188,6 +188,10 @@ Values will be as described in the integration manual (without scaling applied).
 
   CFG_SPARTN_USE_SOURCE
 
+  CFG_SFIMU_IMU2ANT_LA_X
+  CFG_SFIMU_IMU2ANT_LA_Y
+  CFG_SFIMU_IMU2ANT_LA_Z
+
   CFG_SFIMU_AUTO_MNTALG_ENA
   CFG_SFIMU_IMU_MNTALG_YAW
   CFG_SFIMU_IMU_MNTALG_PITCH
@@ -208,7 +212,7 @@ aka Use with Multiple Devices
 By default, the ublox_dgnss node will search for and connect to the first device which matches the supported u-blox device families. The node automatically detects device families:
 
 - **F9P/F9R**: Uses product ID 0x01a9 with CDC-ACM USB architecture
-- **X20P**: Uses product ID 0x01ab (main interface) with CDC-ACM USB architecture  
+- **X20P**: Uses product ID 0x01ab (main interface) with CDC-ACM USB architecture
   - ⚠️ UART interfaces 0x050c/0x050d are not supported
 
 #### Device Family Selection
