@@ -7,7 +7,7 @@
 device_family = "X20P"
 description = "ZED-X20P full configuration"
 version = "1.0"
-parameter_count = 131
+parameter_count = 130
 
 [parameters]
 include = [
@@ -64,7 +64,6 @@ include = [
     "CFG_MSGOUT_UBX_SEC_SIGLOG_USB",
     "CFG_MSGOUT_UBX_SEC_SIG_USB",
     "CFG_NAVCOR_ENABLE_GAL_HAS",
-    "CFG_NAVCOR_ENABLE_HOST",
     "CFG_NAVHPG_DGNSSMODE",
     "CFG_NAVSPG_DYNMODEL",
     "CFG_NAVSPG_FIXMODE",
