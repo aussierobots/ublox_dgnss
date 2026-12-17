@@ -255,14 +255,20 @@ enum CFG_RATE_TIMEREF_ENUM
 
 // cfg sfimu - sensor fusion IMU configuration
 // @only: F9R
+const ubx_cfg_item_t CFG_SFIMU_IMU2ANT_LA_X =
+{"CFG_SFIMU_IMU2ANT_LA_X", 0x30060020, I2, 0, CM};
+const ubx_cfg_item_t CFG_SFIMU_IMU2ANT_LA_Y =
+{"CFG_SFIMU_IMU2ANT_LA_Y", 0x30060021, I2, 0, CM};
+const ubx_cfg_item_t CFG_SFIMU_IMU2ANT_LA_Z =
+{"CFG_SFIMU_IMU2ANT_LA_Z", 0x30060022, I2, 0, CM};
 const ubx_cfg_item_t CFG_SFIMU_AUTO_MNTALG_ENA =
 {"CFG_SFIMU_AUTO_MNTALG_ENA", 0x10060027, L, 0, NA};
 const ubx_cfg_item_t CFG_SFIMU_IMU_MNTALG_YAW =
-{"CFG_SFIMU_IMU_MNTALG_YAW", 0x4006002d, U4, .001, DEG};
+{"CFG_SFIMU_IMU_MNTALG_YAW", 0x4006002d, U4, .01, DEG};
 const ubx_cfg_item_t CFG_SFIMU_IMU_MNTALG_PITCH =
-{"CFG_SFIMU_IMU_MNTALG_PITCH", 0x3006002e, I2, .001, DEG};
+{"CFG_SFIMU_IMU_MNTALG_PITCH", 0x3006002e, I2, .01, DEG};
 const ubx_cfg_item_t CFG_SFIMU_IMU_MNTALG_ROLL =
-{"CFG_SFIMU_IMU_MNTALG_ROLL", 0x3006002f, I2, .001, DEG};
+{"CFG_SFIMU_IMU_MNTALG_ROLL", 0x3006002f, I2, .01, DEG};
 
 // cfg sfodo - sensor fusion odometer configuration
 // @only: F9R
@@ -544,6 +550,9 @@ ubx_cfg_item_map_t ubxKeyCfgItemMap = {
   {CFG_RATE_NAV.ubx_key_id, CFG_RATE_NAV},
   {CFG_RATE_TIMEREF.ubx_key_id, CFG_RATE_TIMEREF},
 
+  {CFG_SFIMU_IMU2ANT_LA_X.ubx_key_id, CFG_SFIMU_IMU2ANT_LA_X},
+  {CFG_SFIMU_IMU2ANT_LA_Y.ubx_key_id, CFG_SFIMU_IMU2ANT_LA_Y},
+  {CFG_SFIMU_IMU2ANT_LA_Z.ubx_key_id, CFG_SFIMU_IMU2ANT_LA_Z},
   {CFG_SFIMU_AUTO_MNTALG_ENA.ubx_key_id, CFG_SFIMU_AUTO_MNTALG_ENA},
   {CFG_SFIMU_IMU_MNTALG_YAW.ubx_key_id, CFG_SFIMU_IMU_MNTALG_YAW},
   {CFG_SFIMU_IMU_MNTALG_PITCH.ubx_key_id, CFG_SFIMU_IMU_MNTALG_PITCH},
