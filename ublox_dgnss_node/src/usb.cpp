@@ -191,7 +191,9 @@ libusb_device_handle * Connection::open_device_with_serial_string(
     auto device_info = ublox_dgnss::get_device_family_info(device_family_);
     bool reliable_iserial = false;
 
-    if (device_family_ == ublox_dgnss::DeviceFamily::X20P || device_family_ == ublox_dgnss::DeviceFamily::X20D) {
+    if (device_family_ == ublox_dgnss::DeviceFamily::X20P ||
+      device_family_ == ublox_dgnss::DeviceFamily::X20D)
+    {
       // X20P/X20D: Serial behavior depends on which USB device we're using
       if (desc.idProduct == 0x01ab) {
         // 0x01ab: F9P/F9R-compatible behavior (IDENTICAL serial handling)
