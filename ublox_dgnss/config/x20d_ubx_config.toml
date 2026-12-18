@@ -7,7 +7,7 @@
 device_family = "X20D"
 description = "ZED-X20D full configuration"
 version = "1.0"
-parameter_count = 127
+parameter_count = 128
 
 [parameters]
 include = [
@@ -73,13 +73,13 @@ include = [
     "CFG_RTCM_DF028_OUT",
     "CFG_SEC_JAMDET_SENSITIVITY_HI",
     "CFG_SEC_SPOOFDET_SIM_SIG_DIS",
+    "CFG_SIGNAL_BDS_B1C_ENA",
     "CFG_SIGNAL_BDS_B1_ENA",
     "CFG_SIGNAL_BDS_B2A_ENA",
-    "CFG_SIGNAL_BDS_B2_ENA",
     "CFG_SIGNAL_BDS_B3_ENA",
     "CFG_SIGNAL_BDS_ENA",
     "CFG_SIGNAL_GAL_E1_ENA",
-    "CFG_SIGNAL_GAL_E5B_ENA",
+    "CFG_SIGNAL_GAL_E5A_ENA",
     "CFG_SIGNAL_GAL_E6_ENA",
     "CFG_SIGNAL_GAL_ENA",
     "CFG_SIGNAL_GLO_ENA",
@@ -94,6 +94,7 @@ include = [
     "CFG_SIGNAL_PLAN",
     "CFG_SIGNAL_QZSS_ENA",
     "CFG_SIGNAL_QZSS_L1CA_ENA",
+    "CFG_SIGNAL_QZSS_L1CB_ENA",
     "CFG_SIGNAL_QZSS_L1S_ENA",
     "CFG_SIGNAL_QZSS_L2C_ENA",
     "CFG_SIGNAL_QZSS_L5_ENA",
