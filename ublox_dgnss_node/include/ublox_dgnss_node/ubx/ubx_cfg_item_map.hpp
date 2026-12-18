@@ -127,10 +127,6 @@ const ubx_cfg_item_t CFG_SIGNAL_BDS_B3_ENA = {"CFG_SIGNAL_BDS_B3_ENA", 0x1031001
 const ubx_cfg_item_t CFG_SIGNAL_QZSS_L1CB_ENA = {"CFG_SIGNAL_QZSS_L1CB_ENA", 0x10310039, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_QZSS_L5_ENA = {"CFG_SIGNAL_QZSS_L5_ENA", 0x10310017, L, 1, NA};
 
-// @only: X20P
-const ubx_cfg_item_t CFG_SIGNAL_QZSS_L1CB_ENA =
-{"CFG_SIGNAL_QZSS_L1CB_ENA", 0x10310039, L, 1, NA};
-
 // cfg signal NavIC since X20P
 // @only: X20P,X20D
 const ubx_cfg_item_t CFG_SIGNAL_NAVIC_ENA = {"CFG_SIGNAL_NAVIC_ENA", 0x10310026, L, 1, NA};
