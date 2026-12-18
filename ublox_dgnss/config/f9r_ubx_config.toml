@@ -7,7 +7,7 @@
 device_family = "F9R"
 description = "ZED-F9R with sensor fusion"
 version = "1.0"
-parameter_count = 106
+parameter_count = 110
 
 [parameters]
 include = [
@@ -20,6 +20,7 @@ include = [
     "CFG_MSGOUT_UBX_NAV_COV_UART1",
     "CFG_MSGOUT_UBX_NAV_COV_UART2",
     "CFG_MSGOUT_UBX_NAV_COV_USB",
+    "CFG_MSGOUT_UBX_NAV_DAHEADING_USB",
     "CFG_MSGOUT_UBX_NAV_DOP_USB",
     "CFG_MSGOUT_UBX_NAV_EOE_USB",
     "CFG_MSGOUT_UBX_NAV_HPPOSECEF_USB",
@@ -69,10 +70,10 @@ include = [
     "CFG_RATE_TIMEREF",
     "CFG_SEC_JAMDET_SENSITIVITY_HI",
     "CFG_SEC_SPOOFDET_SIM_SIG_DIS",
+    "CFG_SFIMU_AUTO_MNTALG_ENA",
     "CFG_SFIMU_IMU2ANT_LA_X",
     "CFG_SFIMU_IMU2ANT_LA_Y",
     "CFG_SFIMU_IMU2ANT_LA_Z",
-    "CFG_SFIMU_AUTO_MNTALG_ENA",
     "CFG_SFIMU_IMU_MNTALG_PITCH",
     "CFG_SFIMU_IMU_MNTALG_ROLL",
     "CFG_SFIMU_IMU_MNTALG_YAW",

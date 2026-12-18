@@ -7,7 +7,7 @@
 device_family = "F9P"
 description = "ZED-F9P baseline configuration"
 version = "1.0"
-parameter_count = 127
+parameter_count = 128
 
 [parameters]
 include = [
@@ -31,6 +31,7 @@ include = [
     "CFG_MSGOUT_UBX_NAV_COV_UART1",
     "CFG_MSGOUT_UBX_NAV_COV_UART2",
     "CFG_MSGOUT_UBX_NAV_COV_USB",
+    "CFG_MSGOUT_UBX_NAV_DAHEADING_USB",
     "CFG_MSGOUT_UBX_NAV_DOP_USB",
     "CFG_MSGOUT_UBX_NAV_EOE_USB",
     "CFG_MSGOUT_UBX_NAV_HPPOSECEF_USB",
