@@ -7,7 +7,7 @@
 device_family = "X20P"
 description = "ZED-X20P full configuration"
 version = "1.0"
-parameter_count = 131
+parameter_count = 130
 
 [parameters]
 include = [
@@ -35,7 +35,6 @@ include = [
     "CFG_MSGOUT_UBX_NAV_COV_UART1",
     "CFG_MSGOUT_UBX_NAV_COV_UART2",
     "CFG_MSGOUT_UBX_NAV_COV_USB",
-    "CFG_MSGOUT_UBX_NAV_DAHEADING_USB",
     "CFG_MSGOUT_UBX_NAV_DOP_USB",
     "CFG_MSGOUT_UBX_NAV_EOE_USB",
     "CFG_MSGOUT_UBX_NAV_HPPOSECEF_USB",
