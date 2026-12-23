@@ -70,7 +70,13 @@ struct navigation_fix_flags_t
     {
       l_t diffCorr : 1;                       // 1 = differential corrections available
       l_t carrSolnValid : 1;                  // 1 = valid carrSoln
-      u1_t reserved : 4;                      // reserved
+      //  X20P interprets these bits on protocol versions 52.00 and later.
+      l_t indoorDet : 1;                      // bit 2: indoor detection
+      u1_t selectiveL5 : 2;                   // bits 3-4: 0 disabled, 1 L5 off, 2 L5 on, 3 reserved
+      l_t reserved : 1;                       // bit 5: reserved
+      /* Original reserved bits for F9P and older protocol versions
+      u1_t reserved : 4;
+      */
       map_matching_status_t mapMatching : 2;  // map matching status
     } bits;
   };
@@ -141,6 +147,8 @@ public:
     oss << " towSet: " << +flags.bits.towSet;
     oss << " diffCorr: " << +fixStat.bits.diffCorr;
     oss << " carrSolnValid: " << +fixStat.bits.carrSolnValid;
+    oss << " indoorDet: " << +fixStat.bits.indoorDet;
+    oss << " selectiveL5: " << +fixStat.bits.selectiveL5;
     oss << " mapMatching: " << std::bitset<2>(fixStat.bits.mapMatching);
     oss << " psmState: " << +flags2.bits.psmState;
     oss << " spoofDetState: " << +flags2.bits.spoofDetState;

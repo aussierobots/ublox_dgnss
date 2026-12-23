@@ -3362,6 +3362,8 @@ private:
     msg->diff_corr = payload->fixStat.bits.diffCorr;
     msg->carr_soln_valid = payload->fixStat.bits.carrSolnValid;
     msg->map_matching.status = payload->fixStat.bits.mapMatching;
+    msg->indoor_det = payload->fixStat.bits.indoorDet;
+    msg->selective_l5 = payload->fixStat.bits.selectiveL5;
     msg->psm.state = payload->flags2.bits.psmState;
     msg->spoof_det.state = payload->flags2.bits.spoofDetState;
     msg->carr_soln.status = payload->flags2.bits.carrSoln;

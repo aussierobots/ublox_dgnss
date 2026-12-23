@@ -24,3 +24,7 @@ CarrSoln carr_soln         # Carrier phase solution status
 
 uint32 ttff             # time to first fix (milliseond time tag)
 uint32 msss             # milliseconds since Startup/Reset
+
+# X20P fix status extensions (protocol 52.00+; reserved on F9P/older firmware)
+bool indoor_det
+uint8 selective_l5      # 0 disabled, 1 L5 off, 2 L5 on, 3 reserved
