@@ -73,6 +73,9 @@ install(TARGETS
 )
 
 if(BUILD_TESTING)
+  add_executable(test_nav_status test/test_nav_status.cpp)
+  target_link_libraries(test_nav_status PRIVATE ublox_dgnss_components)
+  add_test(NAME nav_status_flags COMMAND test_nav_status)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips cpplint (only works in a git repo)
   # uncomment the line when this package is not in a git repo

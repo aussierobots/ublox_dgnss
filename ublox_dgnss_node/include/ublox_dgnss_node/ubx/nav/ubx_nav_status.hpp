@@ -62,30 +62,21 @@ struct navigation_status_flags_t
   };
 };
 
+// UBX-22008968, NAV-STATUS bytes 6 and 7. Reserved bits separate the fields.
 struct navigation_fix_flags_t
 {
-  union {
-    x1_t all;
-    struct
-    {
-      l_t diffCorr : 1;                       // 1 = differential corrections available
-      l_t carrSolnValid : 1;                  // 1 = valid carrSoln
-      map_matching_status_t mapMatching : 2;  // map matching status
-    } bits;
-  };
+  x1_t all;
+  bool diffCorr() const {return all & 1;}
+  bool carrSolnValid() const {return all & 2;}
+  u1_t mapMatching() const {return all >> 6;}
 };
 
 struct navigation_status_flags2_t
 {
-  union {
-    x1_t all;
-    struct
-    {
-      psm_state_status_t psmState : 2;          // power save mode state
-      spoof_det_state_t spoofDetState : 2;      // spoofing detection state
-      carrier_solution_status_t carrSoln : 2;   // carrier phase range solution status
-    } bits;
-  };
+  x1_t all;
+  u1_t psmState() const {return all & 3;}
+  u1_t spoofDetState() const {return (all >> 3) & 3;}
+  u1_t carrSoln() const {return all >> 6;}
 };
 
 class NavStatusPayload : UBXPayload
@@ -136,12 +127,12 @@ public:
     oss << " diffSoln: " << +flags.bits.diffSoln;
     oss << " wknSet: " << +flags.bits.wknSet;
     oss << " towSet: " << +flags.bits.towSet;
-    oss << " diffCorr: " << +fixStat.bits.diffCorr;
-    oss << " carrSolnValid: " << +fixStat.bits.carrSolnValid;
-    oss << " mapMatching: " << std::bitset<2>(fixStat.bits.mapMatching);
-    oss << " psmState: " << +flags2.bits.psmState;
-    oss << " spoofDetState: " << +flags2.bits.spoofDetState;
-    oss << " carrSoln: " << +flags2.bits.carrSoln;
+    oss << " diffCorr: " << +fixStat.diffCorr();
+    oss << " carrSolnValid: " << +fixStat.carrSolnValid();
+    oss << " mapMatching: " << std::bitset<2>(fixStat.mapMatching());
+    oss << " psmState: " << +flags2.psmState();
+    oss << " spoofDetState: " << +flags2.spoofDetState();
+    oss << " carrSoln: " << +flags2.carrSoln();
     oss << " ttff: " << +ttff;
     oss << " msss: " << +msss;
 

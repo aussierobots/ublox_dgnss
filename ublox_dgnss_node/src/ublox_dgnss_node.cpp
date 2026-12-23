@@ -3017,12 +3017,12 @@ private:
     msg->diff_soln = payload->flags.bits.diffSoln;
     msg->wkn_set = payload->flags.bits.wknSet;
     msg->tow_set = payload->flags.bits.towSet;
-    msg->diff_corr = payload->fixStat.bits.diffCorr;
-    msg->carr_soln_valid = payload->fixStat.bits.carrSolnValid;
-    msg->map_matching.status = payload->fixStat.bits.mapMatching;
-    msg->psm.state = payload->flags2.bits.psmState;
-    msg->spoof_det.state = payload->flags2.bits.spoofDetState;
-    msg->carr_soln.status = payload->flags2.bits.carrSoln;
+    msg->diff_corr = payload->fixStat.diffCorr();
+    msg->carr_soln_valid = payload->fixStat.carrSolnValid();
+    msg->map_matching.status = payload->fixStat.mapMatching();
+    msg->psm.state = payload->flags2.psmState();
+    msg->spoof_det.state = payload->flags2.spoofDetState();
+    msg->carr_soln.status = payload->flags2.carrSoln();
     msg->ttff = payload->ttff;
     msg->msss = payload->msss;
 
