@@ -100,10 +100,8 @@ const ubx_cfg_item_t CFG_SIGNAL_SBAS_ENA = {"CFG_SIGNAL_SBAS_ENA", 0x10310020, L
 const ubx_cfg_item_t CFG_SIGNAL_SBAS_L1CA_ENA = {"CFG_SIGNAL_SBAS_L1CA_ENA", 0x10310005, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_GAL_ENA = {"CFG_SIGNAL_GAL_ENA", 0x10310021, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_GAL_E1_ENA = {"CFG_SIGNAL_GAL_E1_ENA", 0x10310007, L, 1, NA};
-const ubx_cfg_item_t CFG_SIGNAL_GAL_E5B_ENA = {"CFG_SIGNAL_GAL_E5B_ENA", 0x1031000a, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_BDS_ENA = {"CFG_SIGNAL_BDS_ENA", 0x10310022, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_BDS_B1_ENA = {"CFG_SIGNAL_BDS_B1_ENA", 0x1031000d, L, 1, NA};
-const ubx_cfg_item_t CFG_SIGNAL_BDS_B2_ENA = {"CFG_SIGNAL_BDS_B2_ENA", 0x1031000e, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_QZSS_ENA = {"CFG_SIGNAL_QZSS_ENA", 0x10310024, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_QZSS_L1CA_ENA = {"CFG_SIGNAL_QZSS_L1CA_ENA", 0x10310012, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_QZSS_L1S_ENA = {"CFG_SIGNAL_QZSS_L1S_ENA", 0x10310014, L, 1, NA};
@@ -112,19 +110,22 @@ const ubx_cfg_item_t CFG_SIGNAL_GLO_ENA = {"CFG_SIGNAL_GLO_ENA", 0x10310025, L, 
 const ubx_cfg_item_t CFG_SIGNAL_GLO_L1_ENA = {"CFG_SIGNAL_GLO_L1_ENA", 0x10310018, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_GLO_L2_ENA = {"CFG_SIGNAL_GLO_L2_ENA", 0x1031001a, L, 1, NA};
 
+// @only: F9P,F9R
+const ubx_cfg_item_t CFG_SIGNAL_GAL_E5B_ENA = {"CFG_SIGNAL_GAL_E5B_ENA", 0x1031000a, L, 1, NA};
+const ubx_cfg_item_t CFG_SIGNAL_BDS_B2_ENA = {"CFG_SIGNAL_BDS_B2_ENA", 0x1031000e, L, 1, NA};
+
 // cfg signal since X20P
 // @exclude: F9P,F9R
 const ubx_cfg_item_t CFG_SIGNAL_PLAN = {"CFG_SIGNAL_PLAN", 0x2031003a, E1, 1, NA};
 enum CFG_SIGNAL_PLAN_ENUM {SP1 = 0, SP2 = 1, SP6 = 6};
 const ubx_cfg_item_t CFG_SIGNAL_GPS_L5_ENA = {"CFG_SIGNAL_GPS_L5_ENA", 0x10310004, L, 1, NA};
+const ubx_cfg_item_t CFG_SIGNAL_GAL_E5A_ENA = {"CFG_SIGNAL_GAL_E5A_ENA", 0x10310009, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_GAL_E6_ENA = {"CFG_SIGNAL_GAL_E6_ENA", 0x1031000b, L, 1, NA};
+const ubx_cfg_item_t CFG_SIGNAL_BDS_B1C_ENA = {"CFG_SIGNAL_BDS_B1C_ENA", 0x1031000f, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_BDS_B2A_ENA = {"CFG_SIGNAL_BDS_B2A_ENA", 0x10310028, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_BDS_B3_ENA = {"CFG_SIGNAL_BDS_B3_ENA", 0x10310010, L, 1, NA};
+const ubx_cfg_item_t CFG_SIGNAL_QZSS_L1CB_ENA = {"CFG_SIGNAL_QZSS_L1CB_ENA", 0x10310039, L, 1, NA};
 const ubx_cfg_item_t CFG_SIGNAL_QZSS_L5_ENA = {"CFG_SIGNAL_QZSS_L5_ENA", 0x10310017, L, 1, NA};
-
-// @only: X20P
-const ubx_cfg_item_t CFG_SIGNAL_QZSS_L1CB_ENA =
-{"CFG_SIGNAL_QZSS_L1CB_ENA", 0x10310039, L, 1, NA};
 
 // cfg signal NavIC since X20P
 // @only: X20P,X20D
@@ -520,10 +521,12 @@ ubx_cfg_item_map_t ubxKeyCfgItemMap = {
   {CFG_SIGNAL_SBAS_L1CA_ENA.ubx_key_id, CFG_SIGNAL_SBAS_L1CA_ENA},
   {CFG_SIGNAL_GAL_ENA.ubx_key_id, CFG_SIGNAL_GAL_ENA},
   {CFG_SIGNAL_GAL_E1_ENA.ubx_key_id, CFG_SIGNAL_GAL_E1_ENA},
+  {CFG_SIGNAL_GAL_E5A_ENA.ubx_key_id, CFG_SIGNAL_GAL_E5A_ENA},
   {CFG_SIGNAL_GAL_E5B_ENA.ubx_key_id, CFG_SIGNAL_GAL_E5B_ENA},
   {CFG_SIGNAL_GAL_E6_ENA.ubx_key_id, CFG_SIGNAL_GAL_E6_ENA},
   {CFG_SIGNAL_BDS_ENA.ubx_key_id, CFG_SIGNAL_BDS_ENA},
   {CFG_SIGNAL_BDS_B1_ENA.ubx_key_id, CFG_SIGNAL_BDS_B1_ENA},
+  {CFG_SIGNAL_BDS_B1C_ENA.ubx_key_id, CFG_SIGNAL_BDS_B1C_ENA},
   {CFG_SIGNAL_BDS_B2_ENA.ubx_key_id, CFG_SIGNAL_BDS_B2_ENA},
   {CFG_SIGNAL_BDS_B2A_ENA.ubx_key_id, CFG_SIGNAL_BDS_B2A_ENA},
   {CFG_SIGNAL_BDS_B3_ENA.ubx_key_id, CFG_SIGNAL_BDS_B3_ENA},
