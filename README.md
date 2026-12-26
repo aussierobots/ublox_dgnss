@@ -117,6 +117,7 @@ The following parameters may be set. Its a subset of the full UBX Gen 9 configur
 
 Values will be as described in the integration manual (without scaling applied). Changing a CFG_MSGOUT_* type parameter to a value >0 will cause the corresponding ublox_ubx_msgs to be published.
 
+  CFG_I2COUTPROT_NMEA (F9P)
   CFG_INFMSG_NMEA_USB
   CFG_INFMSG_UBX_USB
   CFG_MSGOUT_UBX_NAV_CLOCK_USB

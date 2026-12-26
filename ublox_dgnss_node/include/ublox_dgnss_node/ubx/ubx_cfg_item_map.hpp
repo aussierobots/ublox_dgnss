@@ -86,6 +86,10 @@ const ubx_cfg_item_t CFG_USBOUTPROT_RTCM3X = {"CFG_USBOUTPROT_RTCM3X", 0x1078000
 const ubx_cfg_item_t CFG_I2C_PULL_UPS_DISABLED =
 {"CFG_I2C_PULL_UPS_DISABLED", 0x1051000b, L, 1, NA};
 
+// cfg i2coutprot - I2C output protocols
+// @only: F9P
+const ubx_cfg_item_t CFG_I2COUTPROT_NMEA = {"CFG_I2COUTPROT_NMEA", 0x10720002, L, 1, NA};
+
 // cfg sec
 const ubx_cfg_item_t CFG_SEC_SPOOFDET_SIM_SIG_DIS =
 {"CFG_SEC_SPOOFDET_SIM_SIG_DIS", 0x10f6005d, L, 1, NA};
@@ -484,6 +488,7 @@ ubx_cfg_item_map_t ubxKeyCfgItemMap = {
   {CFG_USBOUTPROT_UBX.ubx_key_id, CFG_USBOUTPROT_UBX},
   {CFG_USBOUTPROT_NMEA.ubx_key_id, CFG_USBOUTPROT_NMEA},
   {CFG_USBOUTPROT_RTCM3X.ubx_key_id, CFG_USBOUTPROT_RTCM3X},
+  {CFG_I2COUTPROT_NMEA.ubx_key_id, CFG_I2COUTPROT_NMEA},
   {CFG_I2C_PULL_UPS_DISABLED.ubx_key_id, CFG_I2C_PULL_UPS_DISABLED},
   {CFG_SPARTN_USE_SOURCE.ubx_key_id, CFG_SPARTN_USE_SOURCE},
   {CFG_TMODE_MODE.ubx_key_id, CFG_TMODE_MODE},
