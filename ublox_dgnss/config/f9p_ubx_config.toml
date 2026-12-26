@@ -7,10 +7,11 @@
 device_family = "F9P"
 description = "ZED-F9P baseline configuration"
 version = "1.0"
-parameter_count = 127
+parameter_count = 128
 
 [parameters]
 include = [
+    "CFG_I2COUTPROT_NMEA",
     "CFG_INFMSG_NMEA_USB",
     "CFG_INFMSG_UBX_USB",
     "CFG_MSGOUT_RTCM_3X_TYPE1005_USB",
