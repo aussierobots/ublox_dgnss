@@ -7,10 +7,11 @@
 device_family = "F9R"
 description = "ZED-F9R with sensor fusion"
 version = "1.0"
-parameter_count = 109
+parameter_count = 110
 
 [parameters]
 include = [
+    "CFG_I2COUTPROT_NMEA",
     "CFG_INFMSG_NMEA_USB",
     "CFG_INFMSG_UBX_USB",
     "CFG_MSGOUT_UBX_ESF_MEAS_USB",
