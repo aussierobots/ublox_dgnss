@@ -16,6 +16,7 @@
 Generate TOML configuration files from existing ubx_cfg_item_map.hpp
 """
 
+import argparse
 import re
 from pathlib import Path
 
@@ -105,18 +106,19 @@ def write_toml(params, path, family, desc):
 
 
 def main():
-    # Get script directory
-    script_dir = Path(__file__).parent
-
-    # Paths relative to script location (script is in ublox_dgnss/scripts/)
-    hpp_file = script_dir / '../../ublox_dgnss_node/include/ublox_dgnss_node/ubx/ubx_cfg_item_map.hpp'
-    config_dir = script_dir / '../config'
-
-    # Create config directory if it doesn't exist
+    package_dir = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        '--input', type=Path,
+        default=package_dir.parent / 'ublox_dgnss_node/include/ublox_dgnss_node/ubx/ubx_cfg_item_map.hpp',
+        help='Path to the UBX configuration item map')
+    parser.add_argument(
+        '--output-dir', type=Path, default=package_dir / 'config',
+        help='Directory for the generated device TOML files')
+    args = parser.parse_args()
+    config_dir = args.output_dir
     config_dir.mkdir(parents=True, exist_ok=True)
-
-    # Extract all parameters with family rules
-    params_with_rules = extract_params_with_family_rules(hpp_file)
+    params_with_rules = extract_params_with_family_rules(args.input)
 
     # F9P: parameters
     f9p_params = filter_params_for_family(params_with_rules, 'F9P')

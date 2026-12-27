@@ -10,6 +10,7 @@
   <url>https://github.com/aussierobots/ublox_dgnss</url>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+  <build_depend>python3</build_depend>
   <depend>ublox_ubx_msgs</depend>
   <depend>ublox_ubx_interfaces</depend>
   <depend>ublox_dgnss_node</depend>

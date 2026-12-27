@@ -80,6 +80,12 @@ install(TARGETS
   RUNTIME DESTINATION bin
 )
 
+# The ublox_dgnss package uses this map to generate its device configurations.
+install(
+  FILES include/ublox_dgnss_node/ubx/ubx_cfg_item_map.hpp
+  DESTINATION share/${PROJECT_NAME}/config
+)
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips cpplint (only works in a git repo)
