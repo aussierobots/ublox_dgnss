@@ -7,12 +7,13 @@
 device_family = "X20P"
 description = "ZED-X20P full configuration"
 version = "1.0"
-parameter_count = 130
+parameter_count = 131
 
 [parameters]
 include = [
     "CFG_BDS_D1D2_NAVDATA",
     "CFG_BDS_USE_GEO_PRN",
+    "CFG_I2COUTPROT_NMEA",
     "CFG_I2C_PULL_UPS_DISABLED",
     "CFG_INFMSG_NMEA_USB",
     "CFG_INFMSG_UBX_USB",

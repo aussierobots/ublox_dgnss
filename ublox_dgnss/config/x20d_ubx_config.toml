@@ -7,10 +7,11 @@
 device_family = "X20D"
 description = "ZED-X20D full configuration"
 version = "1.0"
-parameter_count = 127
+parameter_count = 128
 
 [parameters]
 include = [
+    "CFG_I2COUTPROT_NMEA",
     "CFG_I2C_PULL_UPS_DISABLED",
     "CFG_INFMSG_NMEA_USB",
     "CFG_INFMSG_UBX_USB",
