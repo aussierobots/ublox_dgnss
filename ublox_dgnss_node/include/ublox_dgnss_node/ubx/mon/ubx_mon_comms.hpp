@@ -61,6 +61,15 @@ public:
   MonCommsPayload(u1_t * payload_polled, u2_t size)
   : UBXPayload(MSG_CLASS, MSG_ID)
   {
+    constexpr size_t header_size = 8;
+    constexpr size_t port_size = 40;  // Wire size, independent of PortInfo padding.
+    if (!payload_polled || size < header_size) {
+      throw UbxValueException("Incomplete MON-COMMS header");
+    }
+    if (payload_polled[1] > (size - header_size) / port_size) {
+      throw UbxValueException("Incomplete MON-COMMS port data");
+    }
+
     payload_.clear();
     payload_.reserve(size);
     payload_.resize(size);
@@ -90,7 +99,7 @@ public:
       memcpy(&info.rxUsage, ptr, 1); ptr += 1;
       memcpy(&info.rxPeakUsage, ptr, 1); ptr += 1;
       memcpy(&info.overrunErrs, ptr, 2); ptr += 2;
-      memcpy(&info.msgs, ptr, 8); ptr += 8;  // 4 x u2_t
+      memcpy(info.msgs, ptr, sizeof(info.msgs)); ptr += sizeof(info.msgs);
       ptr += 8;  // skip reserved1[8]
       memcpy(&info.skipped, ptr, 4); ptr += 4;
       ports.push_back(info);

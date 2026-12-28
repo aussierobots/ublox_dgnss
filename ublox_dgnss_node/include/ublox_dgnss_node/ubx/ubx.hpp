@@ -60,16 +60,25 @@ struct Frame
     return &buf[0];
   }
 
-  void from_buf_build()
+  bool from_buf_build()
   {
+    constexpr size_t frame_overhead = 8;  // Six header bytes and two checksum bytes.
+    if (buf.size() < frame_overhead) {
+      return false;
+    }
+    const size_t payload_length = buf[4] | (buf[5] << 8);
+    if (payload_length > buf.size() - frame_overhead) {
+      return false;
+    }
     sync_char_1 = buf[0];
     sync_char_2 = buf[1];
     msg_class = buf[2];
     msg_id = buf[3];
-    length = *reinterpret_cast<u2_t *>(&buf[4]);
+    length = static_cast<u2_t>(payload_length);
     payload = reinterpret_cast<ch_t *>(&buf[6]);
-    ck_a = buf[buf.size() - 2];
-    ck_b = buf[buf.size() - 1];
+    ck_a = buf[6 + payload_length];
+    ck_b = buf[7 + payload_length];
+    return true;
   }
 
   std::tuple<u1_t, u1_t> ubx_check_sum()
@@ -138,11 +147,13 @@ std::shared_ptr<FramePolled> get_polled_frame(
     }
 
 
-    if (len > 0) {
+    if (len >= 2) {
       if (buf[0] == UBX_SYNC_CHAR_1 && buf[1] == UBX_SYNC_CHAR_2) {
         polled_frame->buf.resize(len);
         memcpy(&polled_frame->buf[0], &buf[0], len);
-        polled_frame->from_buf_build();
+        if (!polled_frame->from_buf_build()) {
+          continue;
+        }
 
         // make sure checksums match
         u1_t ck_a, ck_b;

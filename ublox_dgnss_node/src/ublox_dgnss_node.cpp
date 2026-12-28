@@ -1588,8 +1588,6 @@ public:
 
     rclcpp::Time ts = rclcpp::Clock().now();
 
-    const char * remove_any_of = "\n\r";
-
     size_t len = transfer_in->actual_length;
     unsigned char * buf = transfer_in->buffer;
 
@@ -1626,13 +1624,11 @@ public:
     if (len > 0) {
       // NMEA string starts with a $
       if (buf[0] == 0x24) {
-        buf[len] = 0;
-        for (size_t i = len - 2; i < len; i++) {
-          if (strchr(remove_any_of, buf[i])) {
-            buf[i] = 0;
-          }
+        std::string nmea(reinterpret_cast<const char *>(buf), len);
+        while (!nmea.empty() && (nmea.back() == '\r' || nmea.back() == '\n')) {
+          nmea.pop_back();
         }
-        RCLCPP_INFO(get_logger(), "nmea: %s", buf);
+        RCLCPP_INFO(get_logger(), "nmea: %s", nmea.c_str());
       } else {
         // UBX starts with 0x65 0x62
         if (len > 2 && buf[0] == ubx::UBX_SYNC_CHAR_1 && buf[1] == ubx::UBX_SYNC_CHAR_2) {
@@ -1640,11 +1636,14 @@ public:
           frame->buf.reserve(len);
           frame->buf.resize(len);
           memcpy(frame->buf.data(), &buf[0], len);
-          frame->from_buf_build();
-          ubx_queue_frame_t queue_frame {ts, frame, FrameType::frame_in};
-          {
-            const std::lock_guard<std::mutex> lock(ubx_queue_mutex_);
-            ubx_queue_.push_back(queue_frame);
+          if (frame->from_buf_build()) {
+            ubx_queue_frame_t queue_frame {ts, frame, FrameType::frame_in};
+            {
+              const std::lock_guard<std::mutex> lock(ubx_queue_mutex_);
+              ubx_queue_.push_back(queue_frame);
+            }
+          } else {
+            RCLCPP_WARN(get_logger(), "Dropping incomplete UBX in frame");
           }
 
           // RTCM3 messages start with a 0xD3 for preamble, followed by 0x00
@@ -1697,11 +1696,14 @@ public:
       auto frame = std::make_shared<ubx::Frame>();
       frame->buf.resize(len);
       memcpy(frame->buf.data(), &buf[0], len);
-      frame->from_buf_build();
-      ubx_queue_frame_t queue_frame {ts, frame, FrameType::frame_out};
-      {
-        const std::lock_guard<std::mutex> lock(ubx_queue_mutex_);
-        ubx_queue_.push_back(queue_frame);
+      if (frame->from_buf_build()) {
+        ubx_queue_frame_t queue_frame {ts, frame, FrameType::frame_out};
+        {
+          const std::lock_guard<std::mutex> lock(ubx_queue_mutex_);
+          ubx_queue_.push_back(queue_frame);
+        }
+      } else {
+        RCLCPP_WARN(get_logger(), "Dropping incomplete UBX out frame");
       }
     }
 
@@ -2616,7 +2618,7 @@ private:
     msg->n_ports = payload->nPorts;
     msg->tx_errors = payload->txErrors;
 
-    for (size_t i = 0; i < 4; i++) {
+    for (size_t i = 0; i < msg->prot_ids.size(); i++) {
       msg->prot_ids[i] = payload->protIds[i];
     }
 
@@ -2633,8 +2635,8 @@ private:
       port.rx_peak_usage = payload->ports[i].rxPeakUsage;
       port.overrun_errs = payload->ports[i].overrunErrs;
 
-      for (size_t j = 0; j < 4; j++) {
-        port.msgs[i] = payload->ports[i].msgs[j];
+      for (size_t j = 0; j < port.msgs.size(); j++) {
+        port.msgs[j] = payload->ports[i].msgs[j];
       }
 
       port.skipped = payload->ports[i].skipped;
