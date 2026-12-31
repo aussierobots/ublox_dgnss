@@ -2616,7 +2616,7 @@ private:
     msg->n_ports = payload->nPorts;
     msg->tx_errors = payload->txErrors;
 
-    for (size_t i = 0; i < 4; i++) {
+    for (size_t i = 0; i < msg->prot_ids.size(); i++) {
       msg->prot_ids[i] = payload->protIds[i];
     }
 
@@ -2633,8 +2633,8 @@ private:
       port.rx_peak_usage = payload->ports[i].rxPeakUsage;
       port.overrun_errs = payload->ports[i].overrunErrs;
 
-      for (size_t j = 0; j < 4; j++) {
-        port.msgs[i] = payload->ports[i].msgs[j];
+      for (size_t j = 0; j < port.msgs.size(); j++) {
+        port.msgs[j] = payload->ports[i].msgs[j];
       }
 
       port.skipped = payload->ports[i].skipped;
